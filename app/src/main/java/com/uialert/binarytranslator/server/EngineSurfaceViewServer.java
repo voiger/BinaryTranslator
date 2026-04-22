@@ -12,11 +12,6 @@ public class EngineSurfaceViewServer {
 
     public static class Engine {
 
-//    private float fps = 120;
-//    private float second = 1000000000;
-//    private float updateTime = second / fps;
-//    private float delta = 0;
-
         private long timer = System.currentTimeMillis();
         private int fpsMath = 0;
 
@@ -76,7 +71,7 @@ public class EngineSurfaceViewServer {
 
         public Engine(SurfaceHolder surfaceHolder, Context context) {
             this.context = context;
-             modelServer = new ModelServer(context);
+            modelServer = new ModelServer(context);
             renderServer = new RenderServer();
 
             Thread engineThread = new Thread(threadRunnable, "EngineThread");
@@ -104,6 +99,10 @@ public class EngineSurfaceViewServer {
             };
 
             surfaceHolder.addCallback(callback);
+        }
+        
+        public ModelServer getModelServer() {
+            return modelServer;
         }
 
 

@@ -2,25 +2,20 @@ package com.uialert.binarytranslator.client;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.util.Log;
 import android.view.SurfaceHolder;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 
-import com.uialert.binarytranslator.server.ModelServer;
-import com.uialert.binarytranslator.server.RenderServer;
+import com.uialert.binarytranslator.Pixel;
 
 public class EngineSurfaceViewClient {
 
 
     public static class Engine {
-
-//    private float fps = 120;
-//    private float second = 1000000000;
-//    private float updateTime = second / fps;
-//    private float delta = 0;
 
         private long timer = System.currentTimeMillis();
         private int fpsMath = 0;
@@ -81,17 +76,23 @@ public class EngineSurfaceViewClient {
 
         public Engine(SurfaceHolder surfaceHolder, Context context, LifecycleOwner lifecycle) {
             this.context = context;
-             modelClient = new ModelClient(context,lifecycle);
+            modelClient = new ModelClient(context, lifecycle);
             renderClient = new RenderClient();
 
             Thread thread = new Thread(new Runnable() {
                 @Override
                 public void run() {
                     while (true){
+                        try {
+                            Thread.sleep(10);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
                         modelClient.update(context);
                     }
                 }
             });
+            thread.start();
 
             Thread engineThread = new Thread(threadRunnable, "EngineThread");
             engineThread.start();

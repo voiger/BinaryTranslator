@@ -8,11 +8,143 @@
 
     <SurfaceView
         android:id="@+id/surfaceView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintDimensionRatio="1:1"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/controlPanel"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Панель управления -->
+    <LinearLayout
+        android:id="@+id/controlPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#CC000000"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Режимы передачи -->
+        <RadioGroup
+            android:id="@+id/modeRadioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/radioPixelMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Пиксели"
+                android:checked="true"
+                android:textColor="@android:color/white"/>
+
+            <RadioButton
+                android:id="@+id/radioTextMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Текст"
+                android:layout_marginStart="16dp"
+                android:textColor="@android:color/white"/>
+
+            <RadioButton
+                android:id="@+id/radioCanvasMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Холст 64x64"
+                android:layout_marginStart="16dp"
+                android:textColor="@android:color/white"/>
+        </RadioGroup>
+
+        <!-- Поле ввода текста -->
+        <LinearLayout
+            android:id="@+id/textInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            android:layout_marginTop="8dp">
+
+            <EditText
+                android:id="@+id/textInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Введите текст"
+                android:textColor="@android:color/white"
+                android:textColorHint="#888888"
+                android:background="@android:color/darker_gray"
+                android:padding="8dp"/>
+
+            <Button
+                android:id="@+id/sendTextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Отправить"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <!-- Скорость обновления -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Скорость:"
+                android:textColor="@android:color/white"
+                android:layout_marginEnd="8dp"/>
+
+            <SeekBar
+                android:id="@+id/speedSeekBar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="190"
+                android:progress="150"/>
+
+            <TextView
+                android:id="@+id/speedValueText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="50ms"
+                android:textColor="@android:color/white"
+                android:layout_marginStart="8dp"
+                android:minWidth="50dp"/>
+        </LinearLayout>
+
+        <!-- Кнопки управления холстом -->
+        <LinearLayout
+            android:id="@+id/canvasControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/clearCanvasButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Очистить"
+                android:textSize="12sp"/>
+
+            <Button
+                android:id="@+id/fillRandomButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Случайно"
+                android:layout_marginStart="8dp"
+                android:textSize="12sp"/>
+        </LinearLayout>
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
